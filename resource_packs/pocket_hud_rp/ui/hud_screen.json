@@ -14,7 +14,7 @@
     "type": "image",
     "texture": "textures/ui/Black",
     "alpha": 0.72,
-    "size": [156, 62],
+    "size": [170, 62],
     "anchor_from": "top_right",
     "anchor_to": "top_right",
     "offset": [-8, 34],
@@ -37,13 +37,33 @@
               }
             },
             {
-              "pocket_hud_days@hud.number_of_days_played": {
-                "size": ["100%", 14]
+              "pocket_hud_days": {
+                "type": "label",
+                "text": "#number_of_days_played_text",
+                "color": [1, 1, 1],
+                "shadow": true,
+                "bindings": [
+                  {
+                    "binding_name": "#number_of_days_played_text",
+                    "binding_type": "global",
+                    "binding_condition": "always_when_visible"
+                  }
+                ]
               }
             },
             {
-              "pocket_hud_position@hud.player_position": {
-                "size": ["100%", 14]
+              "pocket_hud_position": {
+                "type": "label",
+                "text": "#player_position_text",
+                "color": [1, 1, 1],
+                "shadow": true,
+                "bindings": [
+                  {
+                    "binding_name": "#player_position_text",
+                    "binding_type": "global",
+                    "binding_condition": "always_when_visible"
+                  }
+                ]
               }
             }
           ]
