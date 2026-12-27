@@ -58,6 +58,17 @@ def main() -> None:
     bp_manifest = read_manifest(BP)
     rp_manifest = read_manifest(RP)
 
+    ui_file = RP / "ui" / "hud_screen.json"
+    ui_data = json.loads(ui_file.read_text(encoding="utf-8"))
+    if ui_data.get("namespace") != "hud":
+        raise ValueError("HUD UI file must extend the vanilla hud namespace")
+    if "root_panel" not in ui_data:
+        raise ValueError("HUD UI file does not modify root_panel")
+    ui_text = ui_file.read_text(encoding="utf-8")
+    for required in ("pocket_hud_toggle", "pocket_hud_panel", "#player_position_text", "#number_of_days_played_text"):
+        if required not in ui_text:
+            raise ValueError(f"Required HUD UI feature missing: {required}")
+
     rp_uuid = rp_manifest["header"]["uuid"]
     dependencies = bp_manifest.get("dependencies", [])
     if not any(d.get("uuid") == rp_uuid for d in dependencies):
@@ -90,8 +101,7 @@ def main() -> None:
         if set(nested) != {bp_file.name, rp_file.name}:
             raise ValueError(f"Unexpected .mcaddon contents: {nested}")
         for member in nested:
-            verify_mcpack_bytes = addon.read(member)
-            with zipfile.ZipFile(BytesIO(verify_mcpack_bytes), "r") as pack:
+            with zipfile.ZipFile(BytesIO(addon.read(member)), "r") as pack:
                 if "manifest.json" not in pack.namelist():
                     raise ValueError(f"Nested pack has no root manifest: {member}")
                 json.loads(pack.read("manifest.json").decode("utf-8"))
