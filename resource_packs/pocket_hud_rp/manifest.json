@@ -2,16 +2,16 @@
   "format_version": 2,
   "header": {
     "name": "POCKET HUD RP",
-    "description": "Resource pack companion for POCKET HUD",
+    "description": "Custom POCKET HUD interface with a toggleable information panel",
     "uuid": "b9f1d6a3-7c25-4e80-9a42-1d5b8f3c6e70",
-    "version": [1, 0, 1],
+    "version": [1, 0, 2],
     "min_engine_version": [1, 26, 30]
   },
   "modules": [
     {
       "type": "resources",
       "uuid": "d2a8c4f1-9b63-45e7-8c20-6f1a3d5b9e72",
-      "version": [1, 0, 1]
+      "version": [1, 0, 2]
     }
   ]
 }
