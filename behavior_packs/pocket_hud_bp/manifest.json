@@ -4,20 +4,20 @@
     "name": "POCKET HUD BP",
     "description": "Compact world-day and coordinate HUD for Bedrock 1.26.30.x",
     "uuid": "3a7d0b21-6f48-4b12-9a30-2d7e8c51a640",
-    "version": [1, 0, 0],
+    "version": [1, 0, 1],
     "min_engine_version": [1, 26, 30]
   },
   "modules": [
     {
       "type": "data",
       "uuid": "5c2e9f73-1a64-4d80-bb21-7e3f6a9c2048",
-      "version": [1, 0, 0]
+      "version": [1, 0, 1]
     },
     {
       "type": "script",
       "language": "javascript",
       "uuid": "8e4b1c62-3f90-47a5-a1d8-6c2e9b5f7031",
-      "version": [1, 0, 0],
+      "version": [1, 0, 1],
       "entry": "scripts/main.js"
     }
   ],
@@ -28,7 +28,7 @@
     },
     {
       "uuid": "b9f1d6a3-7c25-4e80-9a42-1d5b8f3c6e70",
-      "version": [1, 0, 0]
+      "version": [1, 0, 1]
     }
   ]
 }
