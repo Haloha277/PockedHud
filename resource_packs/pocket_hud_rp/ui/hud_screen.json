@@ -1,0 +1,78 @@
+{
+  "namespace": "hud",
+  "pocket_hud_toggle@common_toggles.light_text_toggle": {
+    "$button_text": "⋯",
+    "$toggle_name": "pocket_hud_toggle",
+    "$toggle_view_binding_name": "pocket_hud_toggle_state",
+    "anchor_from": "top_right",
+    "anchor_to": "top_right",
+    "offset": [-8, 8],
+    "size": [24, 20],
+    "layer": 80
+  },
+  "pocket_hud_panel": {
+    "type": "image",
+    "texture": "textures/ui/Black",
+    "alpha": 0.72,
+    "size": [156, 62],
+    "anchor_from": "top_right",
+    "anchor_to": "top_right",
+    "offset": [-8, 34],
+    "layer": 79,
+    "controls": [
+      {
+        "pocket_hud_content": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "size": ["100%-8px", "100%-8px"],
+          "offset": [4, 4],
+          "controls": [
+            {
+              "pocket_hud_heading": {
+                "type": "label",
+                "text": "POCKET HUD",
+                "color": [0.45, 0.85, 1.0],
+                "font_scale_factor": 0.9,
+                "shadow": true
+              }
+            },
+            {
+              "pocket_hud_days@hud.number_of_days_played": {
+                "size": ["100%", 14]
+              }
+            },
+            {
+              "pocket_hud_position@hud.player_position": {
+                "size": ["100%", 14]
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "pocket_hud_toggle_state",
+        "source_property_name": "#toggle_state",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+  "root_panel": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_back",
+        "value": [
+          {
+            "pocket_hud_toggle@hud.pocket_hud_toggle": {}
+          },
+          {
+            "pocket_hud_panel@hud.pocket_hud_panel": {}
+          }
+        ]
+      }
+    ]
+  }
+}
